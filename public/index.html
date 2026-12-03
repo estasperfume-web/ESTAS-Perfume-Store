@@ -28,6 +28,67 @@
 .drawer{position:fixed;inset:0;z-index:30;background:#061431a8;display:none;justify-content:flex-end}.drawer.open{display:flex}.panel{width:min(500px,100%);height:100%;overflow:auto;background:#fffdf9;padding:28px}.panel-head{display:flex;justify-content:space-between;align-items:center}.close{background:none;border:0;font-size:28px;color:var(--navy)}.cartline{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:15px 0}.qty button{padding:4px 10px;border:1px solid var(--line);background:white}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.formgrid input,.formgrid textarea{width:100%;padding:12px;border:1px solid var(--line);margin:5px 0;background:white}.formgrid .wide{grid-column:1/-1}.submit{width:100%;padding:15px;background:var(--navy);color:white;border:0;margin-top:15px}.muted{font-size:13px;color:var(--muted);line-height:1.8}.toast{position:fixed;bottom:20px;left:20px;background:var(--navy);color:white;padding:13px 18px;display:none;z-index:40}.toast.show{display:block}
 @media(max-width:850px){.header{height:72px;padding:0 16px}.brandmark img{width:135px;height:62px}.nav{display:none}.hero{grid-template-columns:1fr;min-height:0}.hero-copy{padding:68px 25px 35px;text-align:center}.hero h1{font-size:43px}.hero p{font-size:17px;margin:auto}.hero-visual{min-height:390px}.hero-seal{width:290px}.section{padding:70px 20px}.collection-grid{grid-template-columns:1fr}.collection{min-height:330px}.philosophy{grid-template-columns:1fr;padding:65px 22px;gap:35px}.philosophy-visual{min-height:330px}.chapters{grid-template-columns:1fr}.chapter-visual{height:230px}.products{grid-template-columns:1fr 1fr;gap:10px}.product-art{height:190px}.product-info{padding:13px}.product-info h3{font-size:18px}.product-info p{font-size:13px;min-height:50px}.add{padding:9px 11px;font-size:13px}.footer{flex-direction:column;text-align:center}.formgrid{grid-template-columns:1fr}.formgrid .wide{grid-column:auto}}
 @media(max-width:390px){.products{grid-template-columns:1fr}.product-art{height:230px}.actions{gap:5px}.lang,.cartbtn{padding:8px 10px}}
+
+/* ESTAS editorial luxury refinement */
+:root{--paper:#fbf7f1;--ink:#17213a;--ivory:#f3e7da;--gold:#c49a50;--line:#e5d8c8}
+body{background:var(--paper)}
+.announcement{height:38px;background:#071b43;letter-spacing:.24em}
+.header{height:96px;padding-inline:7%;box-shadow:0 8px 28px #071b4308}
+.brandmark img{width:205px;height:78px;object-fit:contain}
+.hero{background:linear-gradient(115deg,#f5e9dc 0%,#fbf7f1 55%,#e9d8c5 100%);color:#071b43;min-height:690px;grid-template-columns:1.03fr .97fr}
+.hero:before{border-color:#c49a5030;right:-160px;top:-280px;box-shadow:0 0 0 42px #c49a4409,0 0 0 90px #c49a4407}
+.hero-copy{padding:110px 12% 100px 8%}
+.hero .kicker{color:#9a712f}
+.hero h1{color:#071b43;font-size:clamp(46px,5.2vw,72px);line-height:1.3}
+.hero h1 span{color:#b58a42}
+.hero p{color:#68635e;font-size:21px;line-height:2.1}
+.hero-cta{background:#071b43;color:#f7eadb;padding:18px 28px;letter-spacing:.03em}
+.hero-visual{background:radial-gradient(ellipse at center,#fffaf4 0%,#f1e4d6 54%,#e6d2bd 100%);min-height:620px}
+.hero-visual:before{width:min(80%,530px);border-color:#c49a5080;box-shadow:0 0 0 25px #c49a5010,0 0 0 52px #c49a5008}
+.hero-visual:after{width:min(65%,420px);border-color:#c7b28f77}
+.hero-seal{width:min(88%,560px);filter:drop-shadow(0 20px 28px #6c54301b)}
+.hero-seal img{width:100%;height:auto;display:block;object-fit:contain}
+.scroll-note{color:#7d6a50}
+.section{padding:115px 8%}
+.section-head{margin-bottom:58px}
+.section-head p{font-size:19px;line-height:2}
+.collection-grid{gap:22px}
+.collection{min-height:450px;box-shadow:0 18px 38px #071b4310}
+.collection:after{border-radius:44% 44% 16% 16%;border-color:#d9b87899}
+.philosophy{background:linear-gradient(110deg,#efe0d0,#f8f0e7 55%,#ead9c6);padding:110px 9%;gap:9%}
+.philosophy-visual{min-height:500px;background:#f8efe6;border:1px solid #ddc9ac;box-shadow:0 24px 55px #57442a12}
+.philosophy-visual:before{width:80%;border-color:#c49a50a8;box-shadow:0 0 0 24px #c49a5010,0 0 0 48px #c49a5008}
+.philosophy-visual:after{display:none}
+.philosophy-logo{padding:24px}
+.philosophy-logo img{position:relative;z-index:2;width:100%;height:100%;max-height:440px;object-fit:contain;mix-blend-mode:multiply}
+.philosophy-copy h2{font-size:clamp(38px,4.2vw,52px)}
+.philosophy-copy p{font-size:20px;line-height:2.15;color:#5d5751}
+.chapters{gap:28px}
+.chapter{border-top:1px solid #c9aa78;padding-top:25px}
+.chapter-visual{height:235px}
+.chapter h3{font-size:27px}
+.chapter p{font-size:17px;line-height:2}
+.story-banner{padding:120px 24px;background:linear-gradient(120deg,#06132e,#0b2450 55%,#06132e)}
+.story-banner h2{letter-spacing:.13em}
+.footer{padding:58px 8%}
+@media(max-width:850px){
+ .header{height:76px}
+ .brandmark img{width:145px;height:62px}
+ .hero{grid-template-columns:1fr;min-height:0}
+ .hero-copy{padding:72px 26px 35px}
+ .hero h1{font-size:44px}
+ .hero p{font-size:17px}
+ .hero-visual{min-height:410px}
+ .hero-seal{width:min(84%,340px)}
+ .section{padding:76px 21px}
+ .collection{min-height:350px}
+ .philosophy{padding:72px 22px;gap:34px}
+ .philosophy-visual{min-height:340px}
+ .philosophy-logo img{max-height:300px}
+ .chapter-visual{height:220px}
+ .story-banner{padding:82px 22px}
+}
+
 </style>
 </head>
 <body>
@@ -49,7 +110,7 @@
 <article class="collection"><div class="collection-copy"><small>03 · EXPRESSION</small><h3>UNISEX</h3><a href="#shop" data-filter-link="unisex">اكتشف المجموعة ↗</a></div></article>
 </div></section>
 <section class="philosophy" id="philosophy">
-<div class="philosophy-visual" aria-hidden="true"><div class="drop">E<span style="color:#d9a441">S</span></div></div>
+<div class="philosophy-visual philosophy-logo"><img src="/brand/estas-approved-logo.jpg" alt="ESTAS — Every Scent Tells A Story"></div>
 <div class="philosophy-copy"><div class="eyebrow">MORE THAN A FRAGRANCE</div><h2 id="philTitle">العطر لغةٌ لا تحتاج إلى كلمات.</h2><p id="philText">نحن لا نختار الرائحة لأنها جميلة فحسب؛ نختارها لأنها تشبه شيئاً في داخلنا. ذكرى نريد أن تبقى، شعور نريد أن نعبّر عنه، أو حضور نريد أن يُتذكّر. من هنا وُلدت ESTAS: من إيماننا بأن لكل رائحة حكاية، ولكل شخص حكاية تستحق أن تُروى.</p><div class="signature">EVERY SCENT TELLS A STORY</div></div>
 </section>
 <section class="section"><div class="section-head"><div class="eyebrow">THE STORY BEHIND THE SCENT</div><h2 id="chaptersTitle">ثلاثة أبعاد… وحكاية واحدة</h2><p id="chaptersIntro">نؤمن أن الرائحة ليست تفصيلاً عابراً، بل تجربة تبدأ من الذاكرة وتمتد إلى الهوية والأثر.</p></div>
