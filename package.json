@@ -1,0 +1,12 @@
+{
+  "name": "estas-perfume-store",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ESTAS Perfume online storefront",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
