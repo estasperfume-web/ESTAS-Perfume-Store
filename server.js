@@ -17,7 +17,7 @@ const pool = process.env.DATABASE_URL ? new Pool({
 
 app.disable("x-powered-by");
 app.use(helmet({ contentSecurityPolicy: false }));
-app.use(express.json({ limit: "32kb" }));
+app.use(express.json({ limit: "8mb" }));
 app.use("/api/orders", rateLimit({ windowMs: 15 * 60 * 1000, limit: 12, standardHeaders: true, legacyHeaders: false }));
 app.use(express.static(path.join(__dirname, "public")));
 
@@ -42,6 +42,7 @@ async function db() {
       );
       CREATE INDEX IF NOT EXISTS orders_created_at_idx ON orders(created_at DESC);
       CREATE INDEX IF NOT EXISTS products_active_stock_idx ON products(active, stock);
+      CREATE TABLE IF NOT EXISTS brand_assets (asset_key VARCHAR(80) PRIMARY KEY, mime_type VARCHAR(40) NOT NULL, data BYTEA NOT NULL, updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW());
     `).catch(err => { schemaPromise = null; throw err; });
   }
   await schemaPromise;
@@ -140,6 +141,19 @@ app.post("/api/orders", async (req, res) => {
   }
 });
 
+
+app.get("/media/:key", async (req,res) => {
+  if (!/^[a-z0-9-]{1,80}$/.test(req.params.key)) return res.sendStatus(404);
+  try { const d=await db(); const q=await d.query("SELECT mime_type,data FROM brand_assets WHERE asset_key=$1",[req.params.key]); if(!q.rowCount)return res.sendStatus(404); res.set("Content-Type",q.rows[0].mime_type); res.set("Cache-Control","public, max-age=300, stale-while-revalidate=60"); res.send(q.rows[0].data); }
+  catch(_e){res.sendStatus(503);}
+});
+app.put("/api/admin/assets/:key", admin, async (req,res) => {
+  const key=req.params.key, mime=String(req.body && req.body.mime_type || ""), encoded=String(req.body && req.body.data_base64 || "");
+  if(!/^[a-z0-9-]{1,80}$/.test(key)||!["image/jpeg","image/png","image/webp"].includes(mime)||!encoded||encoded.length>7000000)return res.status(400).json({error:"Use JPG, PNG or WebP up to 5 MB."});
+  const data=Buffer.from(encoded,"base64"); if(!data.length||data.length>5*1024*1024)return res.status(413).json({error:"Image must be 5 MB or smaller."});
+  try {const d=await db();await d.query("INSERT INTO brand_assets(asset_key,mime_type,data) VALUES($1,$2,$3) ON CONFLICT(asset_key) DO UPDATE SET mime_type=EXCLUDED.mime_type,data=EXCLUDED.data,updated_at=NOW()",[key,mime,data]);res.json({ok:true,url:"/media/"+key});}
+  catch(_e){res.status(503).json({error:"Could not save image"});}
+});
 app.get("/api/admin/products", admin, async (_req,res) => {
   try { const d=await db(); res.json((await d.query("SELECT * FROM products ORDER BY id DESC")).rows); }
   catch (_e) { res.status(503).json({error:"Database unavailable"}); }
