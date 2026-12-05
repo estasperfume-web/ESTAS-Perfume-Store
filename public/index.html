@@ -89,6 +89,15 @@ body{background:var(--paper)}
  .story-banner{padding:82px 22px}
 }
 
+/* Targeted logo layout: header mark and main hero only */
+.brandmark img{width:76px;height:76px;object-fit:contain;object-position:center;border-radius:0}
+.hero-seal{width:min(76%,500px);aspect-ratio:1/1;display:block;border-radius:0;overflow:hidden;filter:none}
+.hero-seal img{width:100%;height:100%;aspect-ratio:1/1;object-fit:contain;object-position:center;display:block;border-radius:0}
+@media(max-width:850px){
+ .brandmark img{width:64px;height:64px}
+ .hero-seal{width:min(84%,340px);aspect-ratio:1/1}
+}
+
 </style>
 </head>
 <body>
