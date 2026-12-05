@@ -123,6 +123,22 @@ body{background:var(--paper)}
   mix-blend-mode:normal;
 }
 
+
+/* Enforce circular clipping on all official logo placements */
+.brandmark img,
+.hero-seal,
+.hero-seal img,
+.philosophy-logo img{
+  clip-path:circle(50% at 50% 50%) !important;
+  border-radius:0 !important;
+  overflow:hidden !important;
+  background:transparent !important;
+  box-shadow:none !important;
+}
+.hero-seal{
+  filter:none !important;
+}
+
 </style>
 </head>
 <body>
