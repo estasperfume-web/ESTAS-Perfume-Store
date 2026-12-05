@@ -98,6 +98,20 @@ body{background:var(--paper)}
  .hero-seal{width:min(84%,340px);aspect-ratio:1/1}
 }
 
+
+/* Logo background blending: keep the supplied artwork unchanged while removing its rectangular canvas on the warm page surfaces */
+.brandmark img,
+.hero-seal img{
+  background:transparent;
+  mix-blend-mode:multiply;
+}
+.brandmark,
+.hero-seal{
+  background:transparent;
+  border:0;
+  box-shadow:none;
+}
+
 </style>
 </head>
 <body>
