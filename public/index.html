@@ -112,6 +112,17 @@ body{background:var(--paper)}
   box-shadow:none;
 }
 
+
+/* Final logo-canvas correction: clip the square image canvas to the circular ESTAS seal */
+.brandmark img,
+.hero-seal img,
+.philosophy-logo img{
+  border-radius:50%;
+  overflow:hidden;
+  background:transparent;
+  mix-blend-mode:normal;
+}
+
 </style>
 </head>
 <body>
