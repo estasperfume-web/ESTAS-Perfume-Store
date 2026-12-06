@@ -126,9 +126,14 @@ body{background:var(--paper)}
 /* ODÉSSA — first ESTAS fragrance */
 .odessa-section{padding:110px 8%;background:linear-gradient(120deg,#071b43,#102b55 58%,#071b43);color:#f7eee4;overflow:hidden}
 .odessa-wrap{max-width:1250px;margin:auto;display:grid;grid-template-columns:.9fr 1.1fr;gap:8%;align-items:center}
-.odessa-art{position:relative;overflow:hidden;display:block;min-height:0;aspect-ratio:2/3;width:100%;border:1px solid #c49a5055;background:#07152f;box-shadow:0 24px 60px #0004}
-.odessa-scene{display:block;width:100%;height:100%;object-fit:cover}
-.odessa-copy .eyebrow{color:#d9b36f}
+.odessa-art{min-height:510px;position:relative;display:grid;place-items:center;background:radial-gradient(ellipse at center,#314668 0,#172e52 48%,#0a1e40 78%);border:1px solid #c49a5055}
+.odessa-orbit{position:absolute;width:76%;aspect-ratio:1;border:1px solid #d7b16c88;border-radius:50%;box-shadow:0 0 0 22px #d7b16c0c,0 0 0 48px #d7b16c08}
+.odessa-bottle{position:relative;z-index:1;width:175px;height:275px;border:1px solid #d6b77d;border-radius:22px 22px 28px 28px;background:linear-gradient(90deg,#d5b98c66,#f4e4c788 48%,#a98b5c77);box-shadow:0 30px 55px #0006,inset 0 0 25px #fff5;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#102347}
+.odessa-bottle:before{content:"";position:absolute;top:-48px;width:70px;height:48px;border-radius:5px 5px 0 0;background:linear-gradient(90deg,#9b7137,#e5c27f,#9b7137);border:1px solid #d8b36e}
+.odessa-bottle span{font:11px 'Playfair Display';letter-spacing:3px;margin-bottom:24px}
+.odessa-bottle strong{font:22px 'Playfair Display';letter-spacing:1px}
+.odessa-bottle small{font:7px 'DM Sans';letter-spacing:2px;margin-top:10px}
+.odessa-art-caption{position:absolute;bottom:22px;font:9px 'DM Sans';letter-spacing:3px;color:#d7bd91}
 .odessa-copy .eyebrow{color:#d9b36f}
 .odessa-wordmark{font:clamp(48px,6vw,76px) 'Playfair Display';letter-spacing:.08em;color:#f8ead5;margin:15px 0 0}
 .odessa-arabic{font-size:20px;color:#d9b36f;margin:4px 0 20px}
@@ -139,7 +144,7 @@ body{background:var(--paper)}
 .odessa-notes small{font:9px 'DM Sans';letter-spacing:1.7px;color:#d9b36f}
 .odessa-notes b{font-size:16px;font-weight:500;color:#f5eee5;line-height:1.8}
 .odessa-signature{font:9px 'DM Sans';letter-spacing:2px;color:#d9b36f;margin-top:23px}
-@media(max-width:850px){.odessa-section{padding:75px 22px}.odessa-wrap{grid-template-columns:1fr;gap:42px}.odessa-art{min-height:0;width:min(100%,460px);margin-inline:auto}.odessa-scene{width:100%;height:100%}.odessa-copy p{font-size:16px}.odessa-copy h2{font-size:29px}.odessa-notes b{font-size:15px}}
+@media(max-width:850px){.odessa-section{padding:75px 22px}.odessa-wrap{grid-template-columns:1fr;gap:42px}.odessa-art{min-height:400px}.odessa-bottle{transform:scale(.88)}.odessa-copy p{font-size:16px}.odessa-copy h2{font-size:29px}.odessa-notes b{font-size:15px}}
 
 </style>
 </head>
@@ -163,38 +168,7 @@ body{background:var(--paper)}
 </div></section>
 <section class="odessa-section" id="first-fragrance">
 <div class="odessa-wrap">
-<div class="odessa-art odessa-illustration" role="img" aria-label="رسم تعبيري تجريدي لزجاجة عطر ODÉSSA">
-<svg class="odessa-scene" viewBox="0 0 600 900" xmlns="http://www.w3.org/2000/svg">
-<defs>
- <linearGradient id="bkg" x2="1" y2="1"><stop stop-color="#071a3a"/><stop offset=".55" stop-color="#142d50"/><stop offset="1" stop-color="#08152e"/></linearGradient>
- <linearGradient id="glass" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#f7ead1" stop-opacity=".15"/><stop offset=".22" stop-color="#fff8e9" stop-opacity=".78"/><stop offset=".48" stop-color="#c5d0d8" stop-opacity=".18"/><stop offset=".76" stop-color="#f3d79f" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity=".12"/></linearGradient>
- <linearGradient id="metal" x2="1" y2="1"><stop stop-color="#fff3cf"/><stop offset=".25" stop-color="#b47a32"/><stop offset=".52" stop-color="#f8e5b4"/><stop offset=".78" stop-color="#d5dce2"/><stop offset="1" stop-color="#9b6b37"/></linearGradient>
- <radialGradient id="halo"><stop stop-color="#d6b77d" stop-opacity=".3"/><stop offset="1" stop-color="#d6b77d" stop-opacity="0"/></radialGradient>
- <filter id="soft"><feGaussianBlur stdDeviation="20"/></filter>
-</defs>
-<rect width="600" height="900" fill="url(#bkg)"/>
-<ellipse cx="300" cy="455" rx="235" ry="330" fill="url(#halo)"/>
-<path d="M300 95C410 165 500 285 485 465C475 650 395 785 300 825C205 785 125 650 115 465C100 285 190 165 300 95Z" fill="none" stroke="#d6c5a5" stroke-opacity=".14" stroke-width="2"/>
-<path d="M70 720C160 665 210 680 300 730S440 790 530 710" fill="none" stroke="#d9b77b" stroke-opacity=".28" stroke-width="2"/>
-<!-- expressive sculptural bottle: asymmetric, curved shoulders and broad oval body -->
-<g>
- <path d="M248 190C248 165 260 145 280 132L280 102C280 87 292 76 307 76H323C338 76 350 87 350 102V132C371 146 385 166 386 192C389 238 422 259 447 293C477 334 488 396 483 486C478 606 430 714 300 752C170 714 122 606 117 486C112 396 123 334 153 293C178 259 211 238 214 192C216 166 230 146 250 132" fill="url(#glass)" stroke="url(#metal)" stroke-width="5" stroke-linejoin="round"/>
- <path d="M248 190C247 235 214 264 183 299C151 335 142 397 148 486C155 590 193 671 300 713C407 671 445 590 452 486C458 397 449 335 417 299C386 264 353 235 352 190" fill="none" stroke="#fff5df" stroke-opacity=".55" stroke-width="3"/>
- <path d="M280 132H350M266 157H364" stroke="url(#metal)" stroke-width="4"/>
- <path d="M278 77H352V105H278Z" fill="url(#metal)" stroke="#fff0cf" stroke-width="3"/>
- <path d="M288 55Q315 37 342 55V77H288Z" fill="url(#metal)" stroke="#fff0cf" stroke-width="2"/>
- <path d="M175 350C210 315 235 306 260 304M425 350C390 315 365 306 340 304" fill="none" stroke="#fff" stroke-opacity=".48" stroke-width="5" stroke-linecap="round"/>
- <path d="M165 530C195 620 235 660 300 681C365 660 405 620 435 530" fill="none" stroke="#e7c88f" stroke-opacity=".38" stroke-width="4"/>
- <path d="M300 210V275" stroke="url(#metal)" stroke-width="2" opacity=".75"/>
- <path d="M300 605V675" stroke="#fff4dc" stroke-opacity=".4" stroke-width="2"/>
- <path d="M225 414Q300 390 375 414V505Q300 530 225 505Z" fill="#091c3b" fill-opacity=".72" stroke="url(#metal)" stroke-width="2"/>
- <text x="300" y="467" text-anchor="middle" font-family="Georgia,serif" font-size="39" letter-spacing="2" fill="url(#metal)">ODÉSSA</text>
- <path d="M260 484Q300 495 340 484" fill="none" stroke="#f4e7ce" stroke-opacity=".85" stroke-width="1.5"/>
-</g>
-<path d="M80 790Q300 850 520 790" fill="none" stroke="url(#metal)" stroke-width="2" opacity=".7"/>
-</svg>
-</div>
-
+<div class="odessa-art"><div class="odessa-orbit"></div><div class="odessa-bottle"><span>ESTAS</span><strong>ODÉSSA</strong><small>EAU DE PARFUM</small></div><div class="odessa-art-caption">THE FIRST ESTAS FRAGRANCE</div></div>
 <div class="odessa-copy">
 <div class="eyebrow">THE FIRST FRAGRANCE · UNISEX</div>
 <div class="odessa-wordmark">ODÉSSA</div>
