@@ -112,6 +112,16 @@ body{background:var(--paper)}
   box-shadow:none;
 }
 
+
+/* Collection cards: keep all labels and links outside the artwork */
+.collection{display:flex!important;flex-direction:column!important;align-items:stretch!important;overflow:visible!important;min-height:0!important;aspect-ratio:auto!important;background:transparent!important;padding:0!important}
+.collection>img{position:relative!important;inset:auto!important;display:block!important;width:100%!important;height:auto!important;aspect-ratio:2/3!important;object-fit:cover!important;z-index:0!important}
+.collection-copy{position:static!important;inset:auto!important;transform:none!important;display:block!important;width:100%!important;box-sizing:border-box!important;margin:0!important;padding:18px 20px 22px!important;background:#f3e7da!important;color:#17213a!important;text-align:center!important;z-index:1!important}
+.collection-copy small{display:block!important;margin:0 0 7px!important}
+.collection-copy h3{display:block!important;margin:0 0 10px!important;color:#17213a!important;font-size:30px!important}
+.collection-copy a{position:static!important;display:inline-block!important;margin:0!important;color:#17213a!important}
+@media(max-width:850px){.collection{min-height:0!important}.collection-copy{padding:16px 16px 20px!important}}
+
 </style>
 </head>
 <body>
