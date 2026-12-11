@@ -460,7 +460,43 @@ body{background:var(--paper)}
 }
 
 /* VALÉRA story section: image removed; keep text section full-width */
-.valera-section .odessa-wrap{grid-template-columns:minmax(0,1fr)!important;max-width:900px!important;gap:0!important}
+/* VALÉRA bottle: compact standalone product image, aligned beside the story */
+.valera-section .odessa-wrap{
+  max-width:1120px!important;
+  grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr)!important;
+  gap:6%!important;
+  align-items:center!important;
+}
+.valera-section .valera-photo-wrap{
+  width:100%!important;
+  max-width:270px!important;
+  min-height:0!important;
+  height:auto!important;
+  aspect-ratio:auto!important;
+  margin:0 auto!important;
+  padding:0!important;
+  overflow:visible!important;
+  background:transparent!important;
+  border:0!important;
+}
+.valera-section .valera-story-image{
+  position:static!important;
+  display:block!important;
+  width:100%!important;
+  max-width:270px!important;
+  height:auto!important;
+  max-height:340px!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  margin:0 auto!important;
+}
+@media(max-width:850px){
+  .valera-section .odessa-wrap{grid-template-columns:minmax(0,1fr)!important;gap:26px!important}
+  .valera-section .valera-photo-wrap{max-width:210px!important}
+  .valera-section .valera-story-image{max-width:210px!important;max-height:270px!important}
+  .valera-section .odessa-copy{text-align:center}
+  .valera-section .odessa-notes{text-align:right}
+}
 </style>
 </head>
 <body>
