@@ -218,7 +218,7 @@ body{background:var(--paper)}
 .odessa-section:not(.valera-section) .odessa-bottle{background:linear-gradient(100deg,#07172f 0%,#0b1f3f 48%,#17365e 100%)!important;border:1px solid #d9a441!important;color:#e5bd68!important}
 .odessa-section:not(.valera-section) .odessa-bottle:before{background:linear-gradient(90deg,#9b7137,#f0d18b,#9b7137)!important;border-color:#d9a441!important}
 .odessa-section:not(.valera-section) .odessa-art-caption{color:#0b1f3f!important}
-</style>
+\n/* Approved ESTAS / VALÉRA image assets */\n.hero-visual{padding:0!important;overflow:hidden}\n.hero-photo{position:absolute;inset:0;width:100%;height:100%;z-index:1}\n.hero-photo img{width:100%;height:100%;display:block;object-fit:cover;object-position:center}\n.hero-visual:before,.hero-visual:after{z-index:2;pointer-events:none}\n.hero-visual .scroll-note{z-index:3}\n.valera-photo-wrap{padding:0!important;min-height:0!important;aspect-ratio:1/1;overflow:hidden;background:#0b1f3f!important;border:1px solid #d9a441!important;display:block!important}\n.valera-story-image{display:block;width:100%;height:100%;object-fit:cover;object-position:center}\n@media(max-width:850px){.hero-photo img{object-fit:cover}.valera-photo-wrap{aspect-ratio:1/1}}\n</style>
 </head>
 <body>
 <div class="announcement">A NEW CHAPTER IN SCENT <span style="color:#d9a441;margin:0 10px">✦</span> JORDAN</div>
@@ -230,7 +230,7 @@ body{background:var(--paper)}
 <main>
 <section class="hero" id="home">
 <div class="hero-copy"><div class="kicker">ESTAS PERFUME · JORDAN</div><h1 id="heroTitle">ليست مجرد رائحة…<span>إنها حكايتك.</span></h1><p id="heroText">هناك روائح تعيد إلينا لحظة، وأخرى تعبّر عمّن نكون. اكتشف عطراً يحمل إحساسك ويترك أثراً يشبهك.</p><a class="hero-cta" href="#collections"><span id="heroCta">اكتشف عالَم ESTAS</span><b>↙</b></a></div>
-<div class="hero-visual"><div class="hero-seal"><img src="/brand/Logo-hero%201.PNG" alt="ESTAS monogram and official brand identity"></div><div class="scroll-note">DISCOVER THE ART OF SCENT</div></div>
+<div class="hero-visual"><div class="hero-photo"><img src="/images/01_ESTAS_Hero_1920x1080.jpg" alt="ESTAS fragrance story — approved brand visual"></div><div class="scroll-note">DISCOVER THE ART OF SCENT</div></div>
 </section>
 <section class="section" id="collections"><div class="section-head"><div class="eyebrow">THE COLLECTIONS</div><h2 id="collectionsTitle">لكل حكاية طابعها</h2><p id="collectionsIntro">ثلاث عوالم عطرية، تجمعها فكرة واحدة: أن تكون رائحتك امتداداً لشخصيتك.</p></div>
 <div class="collection-grid">
@@ -256,7 +256,7 @@ body{background:var(--paper)}
 </div></div></section>
 <section class="odessa-section valera-section" id="second-fragrance">
 <div class="odessa-wrap">
-<div class="odessa-art"><div class="odessa-orbit"></div><div class="odessa-bottle"><span>ESTAS</span><strong>VALÉRA</strong><small>EAU DE PARFUM</small></div><div class="odessa-art-caption">A STORY OF FEMININE PRESENCE</div></div>
+<div class="odessa-art valera-photo-wrap"><img class="valera-story-image" src="/images/02_VALERA_Section_1200x1200.jpg" alt="VALÉRA — approved fragrance story and presentation box"></div>
 <div class="odessa-copy">
 <div class="eyebrow">THE SECOND FRAGRANCE · FOR HER</div>
 <div class="odessa-wordmark">VALÉRA</div>
@@ -292,7 +292,7 @@ const text={ar:{all:"الكل",men:"رجالي",women:"نسائي",unisex:"مش�
 function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function toast(s){$("toast").textContent=s;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),3000)}
 function name(p){return lang==="ar"?p.title_ar:p.title_en}function description(p){return lang==="ar"?p.description_ar:p.description_en}
-function draw(){const list=products.filter(p=>(filter==="all"||p.category===filter)&&p.stock>0);$("products").innerHTML=list.length?list.map(p=>'<article class="product"><div class="product-art">'+(p.image_url?'<img src="'+esc(p.image_url)+'" alt="'+esc(name(p))+'">':'<div class="bottle"></div>')+'</div><div class="product-info"><h3>'+esc(name(p))+'</h3><p>'+esc(description(p)||"ESTAS · EVERY SCENT TELLS A STORY")+'</p><div class="product-foot"><span class="price">'+Number(p.price).toFixed(2)+' JOD</span><button class="add" onclick="add('+p.id+')">'+(lang==="ar"?"أضف للسلة":"Add to cart")+'</button></div></div></article>').join(""):'<div class="empty">'+text[lang].empty+'</div>'}
+function draw(){const list=products.filter(p=>(filter==="all"||p.category===filter)&&p.stock>0);$("products").innerHTML=list.length?list.map(p=>'<article class="product"><div class="product-art">'+(p.image_url?'<img src="'+esc(p.image_url)+'" alt="'+esc(name(p))+'">':(/val[eé]ra/i.test(String(p.title_en||p.title_ar||''))?'<img src="/images/03_VALERA_Product_1200x1200.jpg" alt="VALÉRA fragrance">':'<div class="bottle"></div>'))+'</div><div class="product-info"><h3>'+esc(name(p))+'</h3><p>'+esc(description(p)||"ESTAS · EVERY SCENT TELLS A STORY")+'</p><div class="product-foot"><span class="price">'+Number(p.price).toFixed(2)+' JOD</span><button class="add" onclick="add('+p.id+')">'+(lang==="ar"?"أضف للسلة":"Add to cart")+'</button></div></div></article>').join(""):'<div class="empty">'+text[lang].empty+'</div>'}
 async function load(){try{const r=await fetch("/api/products");if(!r.ok)throw Error();products=await r.json();draw()}catch(e){$("products").innerHTML='<div class="empty">'+text[lang].empty+'</div>'}}
 function add(id){const p=products.find(x=>x.id===id);if(!p)return;if((cart[id]||0)>=p.stock)return toast(lang==="ar"?"الكمية المطلوبة غير متوفرة":"Requested quantity unavailable");cart[id]=(cart[id]||0)+1;update();toast(text[lang].added)}
 function change(id,n){const p=products.find(x=>x.id===Number(id));cart[id]=(cart[id]||0)+n;if(cart[id]<=0)delete cart[id];else if(p&&cart[id]>p.stock)cart[id]=p.stock;update()}
