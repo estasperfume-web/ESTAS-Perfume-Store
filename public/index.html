@@ -387,6 +387,56 @@ body{background:var(--paper)}
   .hero-visual{min-height:0;padding:24px 0 56px}
 }
 
+
+/* HERO: full-width image only — no text column or decorative overlays */
+.hero{
+  display:block!important;
+  width:100%;
+  min-height:0!important;
+  height:auto!important;
+  padding:0!important;
+  margin:0;
+  overflow:hidden;
+  background:transparent!important;
+}
+.hero:before{display:none!important;content:none!important}
+.hero-copy,.hero-visual:before,.hero-visual:after,.hero-visual .scroll-note{display:none!important}
+.hero-visual{
+  display:block!important;
+  position:relative;
+  width:100%;
+  min-width:0;
+  min-height:0!important;
+  height:auto!important;
+  padding:0!important;
+  margin:0;
+  overflow:hidden;
+  background:transparent!important;
+}
+.hero-photo{
+  display:block!important;
+  position:static!important;
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+  height:auto!important;
+  margin:0!important;
+  padding:0!important;
+}
+.hero-photo img{
+  display:block!important;
+  width:100%!important;
+  max-width:none!important;
+  height:auto!important;
+  object-fit:initial!important;
+  object-position:center!important;
+  margin:0!important;
+}
+@media(max-width:850px){
+  .hero,.hero-visual{display:block!important;min-height:0!important;height:auto!important;padding:0!important}
+  .hero-photo img{width:100%!important;height:auto!important}
+}
+
 </style>
 </head>
 <body>
@@ -397,9 +447,12 @@ body{background:var(--paper)}
 <div class="actions"><button class="lang" id="lang">EN</button><button class="cartbtn" id="cartBtn">السلة (0)</button></div>
 </header>
 <main>
-<section class="hero" id="home">
-<div class="hero-copy"><div class="kicker">ESTAS PERFUME · JORDAN</div><h1 id="heroTitle">ليست مجرد رائحة…<span>إنها حكايتك.</span></h1><p id="heroText">هناك روائح تعيد إلينا لحظة، وأخرى تعبّر عمّن نكون. اكتشف عطراً يحمل إحساسك ويترك أثراً يشبهك.</p><a class="hero-cta" href="#collections"><span id="heroCta">اكتشف عالَم ESTAS</span><b>↙</b></a></div>
-<div class="hero-visual"><div class="hero-photo"><img src="/images/01_ESTAS_Hero_1920x1080.jpg" alt="ESTAS fragrance story — approved brand visual"></div><div class="scroll-note">DISCOVER THE ART OF SCENT</div></div>
+<section class="hero" id="home" aria-label="ESTAS">
+  <div class="hero-visual">
+    <div class="hero-photo">
+      <img src="/images/01_ESTAS_Hero_1920x1080.jpg" alt="ESTAS — Every Scent Tells A Story">
+    </div>
+  </div>
 </section>
 <section class="section" id="collections"><div class="section-head"><div class="eyebrow">THE COLLECTIONS</div><h2 id="collectionsTitle">لكل حكاية طابعها</h2><p id="collectionsIntro">ثلاث عوالم عطرية، تجمعها فكرة واحدة: أن تكون رائحتك امتداداً لشخصيتك.</p></div>
 <div class="collection-grid">
