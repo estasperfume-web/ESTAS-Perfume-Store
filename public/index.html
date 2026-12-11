@@ -460,40 +460,42 @@ body{background:var(--paper)}
 }
 
 /* VALÉRA story section: image removed; keep text section full-width */
-/* VALÉRA bottle: compact standalone product image, aligned beside the story */
+/* VALÉRA — enlarge the complete product photo and place it farther right */
 .valera-section .odessa-wrap{
-  max-width:1120px!important;
-  grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr)!important;
-  gap:6%!important;
+  max-width:1250px!important;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+  gap:4%!important;
   align-items:center!important;
 }
 .valera-section .valera-photo-wrap{
   width:100%!important;
-  max-width:360px!important;
+  max-width:520px!important;
   min-height:0!important;
   height:auto!important;
   aspect-ratio:auto!important;
-  margin:0 auto!important;
+  margin:0!important;
   padding:0!important;
   overflow:visible!important;
   background:transparent!important;
   border:0!important;
+  justify-self:end!important;
+  transform:translateX(34px);
 }
 .valera-section .valera-story-image{
   position:static!important;
   display:block!important;
   width:100%!important;
-  max-width:360px!important;
+  max-width:520px!important;
   height:auto!important;
-  max-height:520px!important;
+  max-height:none!important;
   object-fit:contain!important;
   object-position:center!important;
-  margin:0 auto!important;
+  margin:0!important;
 }
 @media(max-width:850px){
   .valera-section .odessa-wrap{grid-template-columns:minmax(0,1fr)!important;gap:26px!important}
-  .valera-section .valera-photo-wrap{max-width:300px!important;transform:translateX(18px)}
-  .valera-section .valera-story-image{max-width:300px!important;max-height:380px!important}
+  .valera-section .valera-photo-wrap{width:min(100%,360px)!important;max-width:360px!important;margin:0 auto!important;transform:none!important}
+  .valera-section .valera-story-image{max-width:360px!important;max-height:none!important}
   .valera-section .odessa-copy{text-align:center}
   .valera-section .odessa-notes{text-align:right}
 }
