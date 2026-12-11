@@ -440,6 +440,24 @@ body{background:var(--paper)}
   .hero-photo img{width:100%!important;height:auto!important}
 }
 
+
+/* VALERA IMAGE SIZE ONLY — reduce image footprint without changing layout or other sections */
+.valera-section .valera-photo-wrap{
+  width:min(100%,340px)!important;
+  max-width:340px!important;
+}
+@media(max-width:850px){
+  .valera-section .valera-photo-wrap{
+    width:min(100%,280px)!important;
+    max-width:280px!important;
+  }
+}
+@media(max-width:390px){
+  .valera-section .valera-photo-wrap{
+    width:min(100%,250px)!important;
+    max-width:250px!important;
+  }
+}
 </style>
 </head>
 <body>
