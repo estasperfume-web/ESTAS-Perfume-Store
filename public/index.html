@@ -460,16 +460,20 @@ body{background:var(--paper)}
 }
 
 /* VALÉRA story section: image removed; keep text section full-width */
-/* VALÉRA bottle: compact standalone product image, aligned beside the story */
+/* VALÉRA bottle: larger, natural proportions, with a palette that complements the pale bottle */
+.valera-section{
+  background:linear-gradient(125deg,#f7f2e9 0%,#eee5d6 55%,#f8f4ec 100%)!important;
+  color:#0b1f3f!important;
+}
 .valera-section .odessa-wrap{
-  max-width:1120px!important;
-  grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr)!important;
-  gap:6%!important;
+  max-width:1180px!important;
+  grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr)!important;
+  gap:5%!important;
   align-items:center!important;
 }
 .valera-section .valera-photo-wrap{
   width:100%!important;
-  max-width:270px!important;
+  max-width:390px!important;
   min-height:0!important;
   height:auto!important;
   aspect-ratio:auto!important;
@@ -483,17 +487,26 @@ body{background:var(--paper)}
   position:static!important;
   display:block!important;
   width:100%!important;
-  max-width:270px!important;
+  max-width:390px!important;
   height:auto!important;
-  max-height:340px!important;
+  max-height:500px!important;
   object-fit:contain!important;
   object-position:center!important;
   margin:0 auto!important;
+  filter:drop-shadow(0 18px 22px #0b1f3f20);
 }
+.valera-section .odessa-copy .eyebrow,
+.valera-section .odessa-arabic,
+.valera-section .odessa-notes small,
+.valera-section .odessa-signature{color:#a77a2d!important}
+.valera-section .odessa-wordmark,
+.valera-section .odessa-copy h2,
+.valera-section .odessa-notes b{color:#0b1f3f!important}
+.valera-section .odessa-copy p{color:#34445b!important}
 @media(max-width:850px){
   .valera-section .odessa-wrap{grid-template-columns:minmax(0,1fr)!important;gap:26px!important}
-  .valera-section .valera-photo-wrap{max-width:210px!important}
-  .valera-section .valera-story-image{max-width:210px!important;max-height:270px!important}
+  .valera-section .valera-photo-wrap{max-width:290px!important}
+  .valera-section .valera-story-image{max-width:290px!important;max-height:380px!important}
   .valera-section .odessa-copy{text-align:center}
   .valera-section .odessa-notes{text-align:right}
 }
